@@ -1,0 +1,132 @@
+/* Simple, readable base. The artsy layer comes later in explore/. */
+
+:root {
+  --ink: #1d1d1f;
+    --muted: #5f6368;
+      --accent: #1f5fae;
+        --rule: #e3e3e3;
+          --bg: #ffffff;
+            --max: 52rem;
+            }
+
+            @media (prefers-color-scheme: dark) {
+              :root {
+                  --ink: #ececec;
+                      --muted: #a3a3a3;
+                          --accent: #7fb2ff;
+                              --rule: #333333;
+                                  --bg: #141414;
+                                    }
+                                    }
+
+                                    * { box-sizing: border-box; }
+
+                                    body {
+                                      margin: 0;
+                                        padding: 2rem 1.25rem 3rem;
+                                          background: var(--bg);
+                                            color: var(--ink);
+                                              font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+                                              }
+
+                                              header, main, footer {
+                                                max-width: var(--max);
+                                                  margin: 0 auto;
+                                                  }
+
+                                                  a { color: var(--accent); }
+
+                                                  /* Header with the download button always visible at the top */
+                                                  .top {
+                                                    display: flex;
+                                                      flex-wrap: wrap;
+                                                        gap: 1rem;
+                                                          align-items: flex-end;
+                                                            justify-content: space-between;
+                                                              padding-bottom: 1rem;
+                                                                border-bottom: 2px solid var(--ink);
+                                                                }
+
+                                                                h1 { margin: 0; font-size: 2rem; letter-spacing: -0.01em; }
+
+                                                                .contact { margin: 0.25rem 0 0; color: var(--muted); }
+
+                                                                .download {
+                                                                  padding: 0.6rem 1.1rem;
+                                                                    border-radius: 8px;
+                                                                      background: var(--accent);
+                                                                        color: var(--bg);
+                                                                          font-weight: 600;
+                                                                            text-decoration: none;
+                                                                              white-space: nowrap;
+                                                                              }
+
+                                                                              .download:hover, .download:focus-visible { filter: brightness(1.1); }
+
+                                                                              .summary { font-size: 1.05rem; }
+
+                                                                              h2 {
+                                                                                margin: 2rem 0 0.75rem;
+                                                                                  padding-bottom: 0.25rem;
+                                                                                    border-bottom: 1px solid var(--rule);
+                                                                                      font-size: 1.15rem;
+                                                                                        text-transform: uppercase;
+                                                                                          letter-spacing: 0.06em;
+                                                                                          }
+
+                                                                                          h3, h4 { margin: 0; font-size: 1rem; }
+                                                                                          h4 { font-weight: 600; }
+
+                                                                                          .where { color: var(--muted); font-weight: 400; }
+                                                                                          .where::before { content: " · "; }
+
+                                                                                          .org, .role-head {
+                                                                                            display: flex;
+                                                                                              flex-wrap: wrap;
+                                                                                                justify-content: space-between;
+                                                                                                  gap: 0 1rem;
+                                                                                                    align-items: baseline;
+                                                                                                    }
+
+                                                                                                    .org { margin-top: 1rem; }
+                                                                                                    .role { margin-top: 0.75rem; }
+
+                                                                                                    .dates { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+                                                                                                    .program { margin: 1rem 0 0; color: var(--muted); font-style: italic; }
+
+                                                                                                    ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+                                                                                                    li { margin-bottom: 0.35rem; }
+
+                                                                                                    .skills {
+                                                                                                      display: grid;
+                                                                                                        grid-template-columns: max-content 1fr;
+                                                                                                          gap: 0.35rem 1rem;
+                                                                                                            margin: 0;
+                                                                                                            }
+
+                                                                                                            .skills dt { font-weight: 600; }
+                                                                                                            .skills dd { margin: 0; }
+
+                                                                                                            @media (max-width: 34rem) {
+                                                                                                              .skills { grid-template-columns: 1fr; }
+                                                                                                                .skills dd { margin-bottom: 0.5rem; }
+                                                                                                                }
+
+                                                                                                                footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+                                                                                                                .visually-hidden {
+                                                                                                                  position: absolute;
+                                                                                                                    width: 1px;
+                                                                                                                      height: 1px;
+                                                                                                                        overflow: hidden;
+                                                                                                                          clip: rect(0 0 0 0);
+                                                                                                                            white-space: nowrap;
+                                                                                                                            }
+
+                                                                                                                            /* Printing the page gives a clean resume without the button */
+                                                                                                                            @media print {
+                                                                                                                              body { padding: 0; font-size: 11pt; color: #000; background: #fff; }
+                                                                                                                                .download, footer { display: none; }
+                                                                                                                                  a { color: #000; text-decoration: none; }
+                                                                                                                                  }
