@@ -1,8 +1,10 @@
 {
-    "Version":"2012-10-17", 
-    "Statement": [{
-        "Effect":"Allow",
-      "Resource":"arn:aws:dynamodb:us-east-2:294556735274:table/cloud-resume-visits",      "Action":"dynamodb:UpdateItem"
-}
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Resource": "arn:aws:dynamodb:us-east-2:294556735274:table/cloud-resume-visits",
+            "Action": "dynamodb:UpdateItem"
+        }
     ]
 }
