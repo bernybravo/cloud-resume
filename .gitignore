@@ -10,3 +10,5 @@ __pycache__/
 *.tfstate.*
 crash.log
 *.tfvars
+
+.pytest_cache/
