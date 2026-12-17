@@ -18,7 +18,7 @@
         Open to relocation (NYC)
         </p>
       </div>
-      <a class="download" href="Berny_Bravo_Resume.pdf" download>Download PDF</a>
+      <a class="download" href="Berny_Bravo_Resume.pdf" download>View / Download PDF</a>
     </header>
 
     <main>
@@ -147,8 +147,12 @@
     </main>
 
     <footer>
-      <!-- Week 2: the visitor counter will fill this in -->
-      <p id="visits" hidden></p>
+      <p id="visits" hidden>
+      Visits: <span id="visit-count"></span> .
+      Counted by AWS Lambda and DynamoDB .
+      <a href="https://github.com/bernybravo">Github</a>
+      </p>
     </footer>
+    <script src="main.js" defer></script>
   </body>
 </html>
