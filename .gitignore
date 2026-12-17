@@ -1,1 +1,12 @@
+# Python and Lambda
 .venv/
+function.zip
+response.json
+__pycache__/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
