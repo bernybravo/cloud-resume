@@ -1,6 +1,7 @@
 import boto3
 import pytest
 from moto import mock_aws
+import json
 
 @pytest.fixture
 def table(monkeypatch):
@@ -27,4 +28,16 @@ def test_increment_visits_counts_up(table):
 
     assert counter.increment_visits(table) == 2
 
-    assert counter.increment_visits(table) == 5
+    assert counter.increment_visits(table) == 3
+
+def test_handler_returns_count(table):
+
+    import counter
+
+
+    response = counter.lambda_handler({}, None)
+    
+    assert response['statusCode'] == 200
+    assert response['headers']["Content-Type"] == "application/json"
+    body = json.loads(response['body'])
+    assert body['count'] == 1
