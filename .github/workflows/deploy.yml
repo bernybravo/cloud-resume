@@ -23,7 +23,7 @@ jobs:
       - run: pytest -v
 
   deploy:
-    needs: test
+    needs: [test, terraform-apply]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -61,3 +61,25 @@ jobs:
       - run: terraform validate
       - run: terraform plan -lock=false -input=false -no-color
 
+  terraform-apply:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: terraform-apply
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: us-east-2
+      - run: terraform init -input=false
+      - run: terraform apply -auto-approve -input=false -no-color
