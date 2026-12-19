@@ -7,4 +7,8 @@ resource "aws_dynamodb_table" "visits" {
     name = "id"
     type = "S"
   }
+
+  tags = {
+    Project = "cloud-resume"
+  }
 }
