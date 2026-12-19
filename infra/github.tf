@@ -42,7 +42,7 @@ resource "aws_iam_role_policy" "github_deploy_site" {
       },
       {
         Effect   = "Allow"
-        Action   = "cloudfront:CreatreInvalidation"
+        Action   = "cloudfront:CreateInvalidation"
         Resource = aws_cloudfront_distribution.site.arn
       }
     ]
