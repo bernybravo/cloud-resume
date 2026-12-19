@@ -1,7 +1,8 @@
 data "archive_file" "counter" {
-  type        = "zip"
-  source_file = "${path.module}/../backend/counter.py"
-  output_path = "${path.module}/build/counter.zip"
+  type             = "zip"
+  source_file      = "${path.module}/../backend/counter.py"
+  output_path      = "${path.module}/build/counter.zip"
+  output_file_mode = "0644"
 }
 
 resource "aws_lambda_function" "counter" {
