@@ -13,3 +13,7 @@ crash.log
 infra/build/
 
 .pytest_cache/
+
+# Editor
+*.swp
+*.swo
