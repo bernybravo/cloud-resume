@@ -3,7 +3,9 @@ resource "aws_apigatewayv2_api" "counter" {
   protocol_type = "HTTP"
 
   cors_configuration {
-    allow_origins = ["https://${aws_cloudfront_distribution.site.domain_name}"]
+    allow_origins = ["https://bernybravo.com",
+      "https://www.bernybravo.com",
+    "https://${aws_cloudfront_distribution.site.domain_name}", ]
     allow_methods = ["GET"]
   }
 }
