@@ -4,12 +4,12 @@ function handler(event){
 
   if (host === 'www.bernybravo.com') {
     return {
-      status: 301,
+      statusCode: 301,
       statusDescription: 'Moved Permanently',
       headers: {
         location: {value: 'https://bernybravo.com' + request.uri}
       }
     };
   }
-  return request:
+  return request;
 }
