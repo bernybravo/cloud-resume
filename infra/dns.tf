@@ -1,6 +1,9 @@
 resource "aws_route53_zone" "site" {
   name    = "bernybravo.com"
   comment = "HostedZone created by Route53 Registrar"
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_acm_certificate" "site" {
