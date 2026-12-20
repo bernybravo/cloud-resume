@@ -37,7 +37,7 @@ resource "aws_iam_role_policy" "github_deploy_site" {
       },
       {
         Effect   = "Allow"
-        Action   = ["s3:PutObject", "s3:DeletedObject"]
+        Action   = ["s3:PutObject", "s3:DeleteObject"]
         Resource = "${aws_s3_bucket.site.arn}/*"
       },
       {
