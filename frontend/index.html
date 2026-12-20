@@ -7,7 +7,8 @@
     <meta name="description" content="Resume of Berny R. Bravo, site reliability and production engineer.">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>           <header class="top">
+  <body>
+    <header class="top">
       <div>
         <h1>Berny R. Bravo</h1>
         <p class="contact">
@@ -82,6 +83,7 @@
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <ul>
+          <li><strong>Cloud Resume on AWS (this site, <a href="https://github.com/bernybravo/cloud-resume">source on GitHub</a>):</strong> Serverless resume site on S3 and CloudFront, served at bernybravo.com with an ACM certificate, and a visitor counter built on API Gateway, a Python Lambda and DynamoDB. All infrastructure is defined in Terraform with remote state in S3. GitHub Actions runs pytest and terraform plan on every pull request and applies on merge through OIDC roles scoped by branch, with no stored AWS keys.</li>
           <li><strong>Raspberry Pi Weather Station (<a href="https://github.com/bernybravo/station">github.com/bernybravo/station</a>):</strong> Runs a Python display as a systemd service on a Pi Zero 2 W (512 MB RAM), with timeouts, retries, last-known-good data and an offline mode, tested by cutting the network on purpose. Cut memory per scene from ~400 MB to ~26 MB and CPU from ~90% to ~50%.</li>
           <li><strong>Self-hosted NAS and AI assistant on Raspberry Pi CM5:</strong> Runs Samba and Tailscale, with the Hermes agent for management over Telegram; building a custom MCP server to expose local storage and system diagnostics as structured tools.</li>
         </ul>
@@ -125,6 +127,8 @@
           <dd>24/7 on-call, incident response, root cause analysis, log analysis, monitoring dashboards</dd>
           <dt>Languages</dt>
           <dd>Python, SQL, C/C++</dd>
+          <dt>Cloud &amp; DevOps</dt>
+          <dd>AWS (S3, CloudFront, Lambda, DynamoDB, API Gateway, IAM, Route 53), Terraform, GitHub Actions, pytest</dd>
           <dt>Systems &amp; Networking</dt>
           <dd>Linux (systemd, journald, SSH), Android and QNX shells, TCP/IP, Wireshark, Tailscale, Samba</dd>
           <dt>Tools</dt>
@@ -148,11 +152,12 @@
 
     <footer>
       <p id="visits" hidden>
-      Visits: <span id="visit-count"></span> .
-      Counted by AWS Lambda and DynamoDB .
-      <a href="https://github.com/bernybravo">Github</a>
+        Visits: <span id="visit-count"></span> ·
+        Counted by AWS Lambda and DynamoDB ·
+        <a href="https://github.com/bernybravo/cloud-resume">Source on GitHub</a>
       </p>
     </footer>
     <script src="main.js" defer></script>
   </body>
 </html>
+
