@@ -8,6 +8,7 @@ resource "aws_cloudfront_origin_access_control" "site" {
 
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
+  aliases             = ["bernybravo.com", "www.bernybravo.com"]
   is_ipv6_enabled     = true
   default_root_object = "index.html"
   http_version        = "http2"
@@ -35,8 +36,11 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
+
 
   tags = {
     Name = "cloud-resume"
