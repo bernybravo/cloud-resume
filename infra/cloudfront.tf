@@ -27,6 +27,11 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods         = ["GET", "HEAD"]
     cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88639e58f6"
     compress               = true
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.www_redirect.arn
+    }
   }
 
   restrictions {
@@ -68,4 +73,12 @@ resource "aws_s3_bucket_policy" "site" {
       }
     ]
   })
+}
+
+resource "aws_cloudfront_function" "www_redirect" {
+  name    = "cloud-resume-www-redirect"
+  runtime = "cloudfront-js-2.0"
+  comment = "Redirect www.bernybravo.com to bernybravo.com"
+  publish = true
+  code    = file("${path.module}/functions/www-redirect.js")
 }
