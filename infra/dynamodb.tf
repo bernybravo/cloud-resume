@@ -11,4 +11,8 @@ resource "aws_dynamodb_table" "visits" {
   tags = {
     Project = "cloud-resume"
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
