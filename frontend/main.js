@@ -1,6 +1,6 @@
 async function countVisit(){
   try{
-    const response = await fetch("https://0b56m4gxm9.execute-api.us-east-2.amazonaws.com/count");
+    const response = await fetch("https://api.bernybravo.com/count");
     
     if (!response.ok){
       throw new Error("API error:" + response.status);
