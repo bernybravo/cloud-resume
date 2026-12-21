@@ -1,11 +1,7 @@
 locals {
-  alert_email = "tucorreo@ejemplo.com"
+  alert_email = "bbravo0212@gmail.com"
 }
 
-import {
-  to = aws_cloudwatch_log_group.counter
-  id = "/aws/lambda/cloud-resume-counter"
-}
 
 # Literal name, not a reference: monitoring must outlive what it monitors.
 resource "aws_cloudwatch_log_group" "counter" {
