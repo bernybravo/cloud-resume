@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Berny R. Bravo | Resume</title>
-    <meta name="description" content="Resume of Berny R. Bravo, site reliability and production engineer.">
+    <meta name="description" content="Resume of Berny R. Bravo, software engineer.">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -26,10 +26,10 @@
       <section aria-labelledby="summary-title">
         <h2 id="summary-title" class="visually-hidden">Summary</h2>
         <p class="summary">
-        Site reliability and production engineer who isolates root causes under pressure and builds
-        automation that keeps critical systems running. Four years of experience spanning 24/7 on-call
-        incident response, packet-level network debugging, terminal work on Linux/Android and QNX systems,
-        and data pipelines that give engineers real-time visibility across thousands of production issues.
+        Software engineer who goes where the problem is. At General Motors I build internal tools in
+        Python and SQL and resolve high-severity production issues, on site and on call. Outside work I
+        build and run complete systems on my own, like this site: AWS infrastructure in Terraform, CI/CD
+        with GitHub Actions, and alarms tested through incident drills.
         </p>
       </section>
 
@@ -61,7 +61,7 @@
             <p class="dates">June 2023 – June 2024</p>
           </div>
           <ul>
-            <li>Triaged ~6 high-severity production incidents per week as 24/7 on-call first responder across Linux/Android and QNX systems: captured system logs, reproduced failures, resolved issues in the vehicle (software flashes, module swaps, system recovery), and delivered evidence-backed RCAs to engineering and supplier teams for code-level fixes.</li>
+            <li>Triaged ~6 high-severity production incidents per week as 24/7 on-call first responder across vehicle infotainment systems: captured system logs, reproduced failures, resolved issues in the vehicle (software flashes, module swaps, system recovery), and delivered evidence-backed RCAs to engineering and supplier teams for code-level fixes.</li>
             <li>Helped restore a halted EV assembly line by leading on-site incident triage, isolating the root cause of a critical audio defect with the team within 48 hours, and organizing remediation of the affected vehicles with the supplier.</li>
             <li>Debugged network and hardware-software faults hands-on using packet-level TCP/IP analysis (Wireshark), wire voltage checks, and vehicle fault codes.</li>
             <li>Removed manual reconfiguration from checking whether an issue reproduced across vehicle programs by building a Python/PyQt6 tool that copies audio calibrations between programs.</li>
@@ -74,7 +74,7 @@
             <p class="dates">July 2022 – June 2023</p>
           </div>
           <ul>
-            <li>Broke a two-year automation roadblock by building a Python bridge that sends commands to a C++ touch-input binary on QNX through subprocess; adopted across GM's infotainment automation organization.</li>
+            <li>Broke a two-year automation roadblock by building a Python bridge that sends commands to a C++ touch-input binary through subprocess; adopted across GM's infotainment automation organization.</li>
             <li>Automated end-to-end testing of customer account creation with a Python tool that reads test data from Excel and calls an internal REST API; still in use.</li>
           </ul>
         </article>
@@ -83,9 +83,9 @@
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <ul>
-          <li><strong>Cloud Resume on AWS (this site, <a href="https://github.com/bernybravo/cloud-resume">source on GitHub</a>):</strong> Serverless resume site on S3 and CloudFront, served at bernybravo.com with an ACM certificate, and a visitor counter built on API Gateway, a Python Lambda and DynamoDB. All infrastructure is defined in Terraform with remote state in S3. GitHub Actions runs pytest and terraform plan on every pull request and applies on merge through OIDC roles scoped by branch, with no stored AWS keys.</li>
+          <li><strong>Cloud Resume on AWS (this site, <a href="https://github.com/bernybravo/cloud-resume">source on GitHub</a>):</strong> Serverless resume site on S3 and CloudFront at bernybravo.com, with a visitor counter served at api.bernybravo.com by API Gateway, a Python Lambda and DynamoDB. All infrastructure is defined in Terraform with remote state in S3. GitHub Actions runs pytest and terraform plan on every pull request and applies on merge through OIDC roles scoped by branch, with no stored AWS keys. CloudWatch alarms send email through SNS, tested with a game day that destroyed and rebuilt the backend and a simulated incident, both documented in a runbook.</li>
           <li><strong>Raspberry Pi Weather Station (<a href="https://github.com/bernybravo/station">github.com/bernybravo/station</a>):</strong> Runs a Python display as a systemd service on a Pi Zero 2 W (512 MB RAM), with timeouts, retries, last-known-good data and an offline mode, tested by cutting the network on purpose. Cut memory per scene from ~400 MB to ~26 MB and CPU from ~90% to ~50%.</li>
-          <li><strong>Self-hosted NAS and AI assistant on Raspberry Pi CM5:</strong> Runs Samba and Tailscale, with the Hermes agent for management over Telegram; building a custom MCP server to expose local storage and system diagnostics as structured tools.</li>
+          <li><strong>Self-hosted NAS and AI assistant on Raspberry Pi CM5:</strong> Runs Samba and Tailscale, with the Hermes agent for management over Telegram.</li>
         </ul>
       </section>
 
@@ -124,13 +124,13 @@
         <h2 id="skills-title">Skills and Competencies</h2>
         <dl class="skills">
           <dt>Reliability &amp; Operations</dt>
-          <dd>24/7 on-call, incident response, root cause analysis, log analysis, monitoring dashboards</dd>
+          <dd>24/7 on-call, incident response, root cause analysis, log analysis, monitoring and alarms, runbooks</dd>
           <dt>Languages</dt>
           <dd>Python, SQL, C/C++</dd>
           <dt>Cloud &amp; DevOps</dt>
-          <dd>AWS (S3, CloudFront, Lambda, DynamoDB, API Gateway, IAM, Route 53), Terraform, GitHub Actions, pytest</dd>
+          <dd>AWS (S3, CloudFront, Lambda, DynamoDB, API Gateway, IAM, Route 53, CloudWatch, SNS), Terraform, GitHub Actions, pytest</dd>
           <dt>Systems &amp; Networking</dt>
-          <dd>Linux (systemd, journald, SSH), Android and QNX shells, TCP/IP, Wireshark, Tailscale, Samba</dd>
+          <dd>Linux (systemd, journald, SSH), TCP/IP, Wireshark, Tailscale, Samba</dd>
           <dt>Tools</dt>
           <dd>Databricks, Git/GitHub, REST APIs, PyQt6</dd>
           <dt>Languages spoken</dt>
@@ -160,4 +160,3 @@
     <script src="main.js" defer></script>
   </body>
 </html>
-
